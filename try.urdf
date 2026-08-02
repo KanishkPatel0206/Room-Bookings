@@ -1,0 +1,206 @@
+<robot name="Turtlebot3_Waffle">
+  <link name="base_footprint"></link>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.0757164770529906" rpy="0 0 0" />
+  </joint>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.07" length="0.143" />
+      </geometry>
+      <material name="base_link-material">
+        <color rgba="0.059511238155621766 0.059511238155621766 0.059511238155621766 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.07" length="0.143" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.825735" />
+      <inertia ixx="0.27524499999999996" ixy="0" ixz="0" iyy="0.4128675" iyz="0" izz="0.27524499999999996" />
+    </inertial>
+  </link>
+  <joint name="base_link_to_wheel_right_link" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_right_link" />
+    <origin xyz="0 -0.08 -0.047" rpy="1.5707963267948963 0 0" />
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="wheel_right_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.033" length="0.018" />
+      </geometry>
+      <material name="wheel_right_link-material">
+        <color rgba="0.036889450395083165 0.036889450395083165 0.036889450395083165 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.033" length="0.018" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.02849" />
+      <inertia ixx="0.009496666666666667" ixy="0" ixz="0" iyy="0.014245" iyz="0" izz="0.009496666666666667" />
+    </inertial>
+  </link>
+  <joint name="base_link_to_wheel_left_link" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_left_link" />
+    <origin xyz="0 0.08 -0.047" rpy="1.5707963267948963 0 0" />
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="wheel_left_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.033" length="0.018" />
+      </geometry>
+      <material name="wheel_left_link-material">
+        <color rgba="0.036889450395083165 0.036889450395083165 0.036889450395083165 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.033" length="0.018" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.02849" />
+      <inertia ixx="0.009496666666666667" ixy="0" ixz="0" iyy="0.014245" iyz="0" izz="0.009496666666666667" />
+    </inertial>
+  </link>
+  <joint name="base_link_to_caster_back_link" type="fixed">
+    <parent link="base_link" />
+    <child link="caster_back_link" />
+    <origin xyz="-0.043857481862235495 0 -0.05938606845674304" rpy="0 0 0" />
+  </joint>
+  <link name="caster_back_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+      <material name="caster_back_link-material">
+        <color rgba="0.0027317428517647058 0.23074004851362043 0.35640014413537763 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002" />
+    </inertial>
+  </link>
+  <joint name="base_link_to_imu_link" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="-0.032 0 0.068" rpy="0 0 0" />
+  </joint>
+  <link name="imu_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.001 0.001" />
+      </geometry>
+      <material name="imu_link-material">
+        <color rgba="0.09989872823822872 0.02217388478862708 0.5711248294565854 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0001" />
+      <inertia ixx="0.000016666666666666667" ixy="0" ixz="0" iyy="0.000016666666666666667" iyz="0" izz="0.000016666666666666667" />
+    </inertial>
+
+        <sensor type="imu" name="imu">
+            <always_on>true</always_on>
+            <update_rate>100</update_rate>
+            <origin>-0.032 0 0.068 0 0 0</origin>
+            <imu>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0</mean>
+                    <stddev>0</stddev>
+                </noise>
+            </imu>
+        </sensor>
+      </link>
+  <joint name="base_link_to_base_scan" type="fixed">
+    <parent link="base_link" />
+    <child link="base_scan" />
+    <origin xyz="0 0 0.08331163844987348" rpy="0 0 0" />
+  </joint>
+  <link name="base_scan">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.055" length="0.0315" />
+      </geometry>
+      <material name="base_scan-material">
+        <color rgba="0.34191442489801843 0.34191442489801843 0.34191442489801843 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.055" length="0.0315" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.114" />
+      <inertia ixx="0.038" ixy="0" ixz="0" iyy="0.057" iyz="0" izz="0.038" />
+    </inertial>
+
+        <sensor type="lidar" name="lidar">
+            <always_on>true</always_on>
+            <update_rate>5</update_rate>
+            <origin>0 0 0.08331163844987348 0 0 0</origin>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1</resolution>
+                        <min_angle>0</min_angle>
+                        <max_angle>6.28</max_angle>
+                    </horizontal>
+                    <range>
+                        <min>0.12</min>
+                        <max>3.5</max>
+                        <resolution>0.015</resolution>
+                    </range>
+                </scan>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </ray>
+        </sensor>
+      </link>
+</robot>

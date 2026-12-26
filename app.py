@@ -1,6 +1,6 @@
 """
 IIT Tirupati – Conference Room Booking System
-Polished Pygame GUI fronting the C++ backend (ced2 / ced2.exe)
+Pygame window with a separate backend process (ced2_backend.py)
 """
 
 import pygame
@@ -13,10 +13,10 @@ import time
 from datetime import datetime, timedelta
 
 # ── Launch backend ──────────────────────────────────────────────────────────────
-# Use Python backend if C++ executable not available
+# Uses the Python backend. ced2.cpp is a C++ version with the same commands.
 import sys as sys_module
 python_exe = sys_module.executable
-BACKEND = [python_exe, "ced2_backend.py"]
+BACKEND = [python_exe, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ced2_backend.py")]
 proc = subprocess.Popen(
     BACKEND,
     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -96,8 +96,11 @@ def text(surf, txt, font, color, x, y, center=False, right=False):
     return s.get_width()
 
 def clamp_text(font, txt, max_w):
+    full = str(txt)
     while font.size(txt)[0] > max_w and len(txt) > 3:
         txt = txt[:-1]
+    if txt == full:
+        return txt
     return txt + "…" if font.size(txt+"…")[0] <= max_w else txt
 
 # ── Stars background ─────────────────────────────────────────────────────────────

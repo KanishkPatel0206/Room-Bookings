@@ -43,6 +43,23 @@ def handle_command(line: str):
             handle_add_room(args_str)
         elif command == "RESERVE":
             handle_reserve(args_str)
+        elif command == "LOGOUT":
+            handle_logout()
+        elif command == "REMOVE_ROOM":
+            handle_remove_room(args_str)
+        elif command == "CANCEL":
+            handle_cancel(args_str)
+        elif command == "LIST_ROOMS":
+            handle_list_rooms()
+        elif command == "LIST_BOOKINGS":
+            handle_list_bookings(args_str)
+        elif command == "LIST_ALL_BOOKINGS":
+            handle_list_all_bookings()
+        elif command == "LIST_USERS":
+            handle_list_users()
+        elif command == "EXIT":
+            print("BYE", flush=True)
+            sys.exit(0)
         elif command == "GET_ROOMS":
             handle_get_rooms()
         elif command == "GET_BOOKINGS":
@@ -113,6 +130,9 @@ def handle_register(args_str: str):
 def handle_reserve(args_str: str):
     """Handle reserve/booking command. Format: building|roomId|date|startTime|endTime|purpose"""
     try:
+        if current_user is None:
+            print("ERROR:Please login first", flush=True)
+            return
         parts = args_str.split("|")
         if len(parts) < 6:
             print("ERROR:Usage RESERVE|building|roomId|date|start|end|purpose", flush=True)
@@ -125,6 +145,10 @@ def handle_reserve(args_str: str):
         end_time = int(parts[4].strip())
         purpose = parts[5].strip()
         
+        if start_time < 0 or end_time > 24 or start_time >= end_time:
+            print("ERROR:Invalid time range (use 0-24, start < end)", flush=True)
+            return
+
         # Check if room exists
         room_found = any(r["building"] == building and r["roomId"] == room_id for r in rooms)
         if not room_found:
@@ -247,6 +271,77 @@ def handle_get_users():
         print(json.dumps({"users": list(users.keys())}), flush=True)
     else:
         print(json.dumps({"error": "Admin access required"}), flush=True)
+
+def handle_logout():
+    """Forget the current user."""
+    global current_user, current_role
+    current_user = current_role = None
+    print("OK:Logged out", flush=True)
+
+def handle_remove_room(args_str: str):
+    """Remove a room (admin only). Format: building|roomId"""
+    if current_role != "admin":
+        print("ERROR:Admin access required", flush=True)
+        return
+    building, _, room_id = (p.strip() for p in args_str.partition("|"))
+    for r in rooms:
+        if r["building"] == building and r["roomId"] == room_id:
+            rooms.remove(r)
+            print("OK:Room removed", flush=True)
+            return
+    print("ERROR:Room not found", flush=True)
+
+def handle_cancel(args_str: str):
+    """Cancel your own booking, or any booking as admin. Format: building|roomId|date|startTime"""
+    if current_user is None:
+        print("ERROR:Please login first", flush=True)
+        return
+    parts = [p.strip() for p in args_str.split("|")]
+    if len(parts) < 4 or not parts[3].isdigit():
+        print("ERROR:Usage CANCEL|building|roomId|date|startTime", flush=True)
+        return
+    for b in bookings:
+        if ([b["building"], b["roomId"], b["date"], b["startTime"]] == parts[:3] + [int(parts[3])]
+                and (current_role == "admin" or b["username"] == current_user)):
+            bookings.remove(b)
+            print("OK:Booking cancelled", flush=True)
+            return
+    print("ERROR:Booking not found or not authorized", flush=True)
+
+def print_booking(b):
+    print("BOOKING:" + "|".join(str(b[k]) for k in
+          ("building", "roomId", "username", "date", "startTime", "endTime", "purpose")), flush=True)
+
+def handle_list_rooms():
+    for r in rooms:
+        print(f"ROOM:{r['building']}|{r['roomId']}|{r['description']}|{r['capacity']}", flush=True)
+    if not rooms:
+        print("INFO:No rooms available", flush=True)
+
+def handle_list_bookings(date: str):
+    """The current user's bookings (all of them for admin), optionally for one date."""
+    found = [b for b in bookings if (not date or b["date"] == date)
+             and (current_role == "admin" or b["username"] == current_user)]
+    for b in found:
+        print_booking(b)
+    if not found:
+        print("INFO:No bookings found", flush=True)
+
+def handle_list_all_bookings():
+    if current_role != "admin":
+        print("ERROR:Admin access required", flush=True)
+        return
+    for b in bookings:
+        print_booking(b)
+    if not bookings:
+        print("INFO:No bookings", flush=True)
+
+def handle_list_users():
+    if current_role != "admin":
+        print("ERROR:Admin access required", flush=True)
+        return
+    for name, u in users.items():
+        print(f"USER:{name}|{u['role']}|{u.get('email', '')}", flush=True)
 
 def hash_password(password: str) -> str:
     """Simple hash for demo purposes."""
